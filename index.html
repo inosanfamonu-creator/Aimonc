@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ZxonivV1 • v9.8</title>
+  <style>
+    :root {
+      --bg: #030912;
+      --panel: #071322;
+      --panel-2: #0a1b30;
+      --panel-3: #0f2540;
+      --line: #153457;
+      --line-glow: #2563eb;
+      --blue: #1d7afc;
+      --blue-2: #3898ff;
+      --cyan: #22d3ee;
+      --text: #eaf4ff;
+      --muted: #7da2c9;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -5%, rgba(29, 122, 252, 0.28), transparent 55%),
+        linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 19, 34, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .top-pill {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .top-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .hero-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 4px 2px;
+      gap: 10px;
+    }
+
+    .avatar-ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid var(--blue-2);
+      box-shadow: 0 0 24px rgba(29, 122, 252, 0.35), inset 0 0 14px rgba(29, 122, 252, 0.2);
+      background: var(--panel-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .avatar-ring.has-photo img {
+      display: block;
+    }
+
+    .avatar-ring.has-photo .avatar-placeholder {
+      display: none;
+    }
+
+    .avatar-placeholder {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+      padding: 6px;
+    }
+
+    .hero-by {
+      font-size: 13px;
+      font-style: italic;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    .hero-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .chip {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #93c5fd;
+    }
+
+    .chip.wide {
+      width: 100%;
+      max-width: 260px;
+      text-align: center;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .status-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .dot-blue {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue-2);
+      margin-top: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px var(--blue-2);
+    }
+
+    .gate-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .status-badge {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .status-badge.verified {
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+
+    .field-caption {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .key-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--blue-2);
+    }
+
+    .btn-mini {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      color: #93c5fd;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .saved-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(21, 52, 87, 0.7);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-outline {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.18s;
+    }
+    .btn-outline.active-blue {
+      background: linear-gradient(180deg, #3898ff 0%, #1d7afc 100%);
+      border-color: #60a5fa;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(29, 122, 252, 0.45);
+    }
+
+    .notice-box {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .launch-dual-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-ff-left {
+      width: 100%;
+      border: 1px solid #60a5fa;
+      border-radius: 14px;
+      padding: 13px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(180deg, #3898ff 0%, #1d7afc 55%, #1258c9 100%);
+      box-shadow: 0 8px 20px rgba(29, 122, 252, 0.35);
+      cursor: pointer;
+    }
+
+    .btn-ff-right {
+      width: 100%;
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      border-radius: 14px;
+      padding: 13px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #e0f2fe;
+      background: linear-gradient(180deg, #0e294b 0%, #091b33 100%);
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.45);
+      cursor: pointer;
+    }
+
+    .btn-ff-selected {
+      background: linear-gradient(180deg, #3898ff 0%, #1d7afc 55%, #1258c9 100%) !important;
+      border-color: #60a5fa !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 18px rgba(29, 122, 252, 0.55) !important;
+    }
+
+    .btn-ff-unselected {
+      background: linear-gradient(180deg, #0e294b 0%, #091b33 100%) !important;
+      border-color: rgba(34, 211, 238, 0.45) !important;
+      color: #bae6fd !important;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.45) !important;
+    }
+
+    .btn-verify {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(180deg, #3898ff 0%, #1d7afc 55%, #1258c9 100%);
+      box-shadow: 0 8px 22px rgba(29, 122, 252, 0.4);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .btn-clear {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 12px;
+      min-height: 16px;
+      color: #fca5a5;
+    }
+
+    .msg.ok { color: #86efac; }
+
+    .hidden { display: none !important; }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .timer-txt {
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .toggle-name { font-size: 13px; font-weight: 700; }
+    .toggle-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #183252;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider { background: var(--blue); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .sim-stage {
+      margin-top: 12px;
+      background: #040c17;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sim-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .sim-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .sim-radius-val {
+      min-width: 68px;
+      text-align: right;
+      color: var(--cyan);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .sim-canvas {
+      width: 100%;
+      height: 190px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.08), rgba(4, 12, 23, 0.95));
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      display: block;
+    }
+
+    .uid-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .uid-modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--panel);
+      border: 1px solid var(--blue-2);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .uid-modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .uid-modal-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .uid-modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top-strip">
+      <span class="top-pill">1412</span>
+      <span class="top-title">index • ZxonivV1 • v9.8</span>
+      <span class="top-pill">v9.8</span>
+    </div>
+
+    <section class="hero-section">
+      <label class="avatar-ring" id="avatarBox" title="แตะเพื่อใส่รูปวงกลม">
+        <span class="avatar-placeholder">ใส่รูป<br />วงกลม</span>
+        <img id="avatarImg" alt="Avatar" />
+        <input type="file" id="avatarInput" accept="image/*" class="hidden" />
+      </label>
+
+      <div class="hero-by">by ZxonivV1</div>
+      <div class="hero-name">ZxonivV1</div>
+      <div class="hero-sub">1412 • ZXONIVV1 • MODEL V9.8 BLUE SWITCH</div>
+
+      <div class="chips-row">
+        <span class="chip">MODEL: V9.8</span>
+        <span class="chip" id="phoneChip">PHONE: DETECTING...</span>
+        <span class="chip wide" id="mobileIdChip">* MOBILE ID: LOADING... *</span>
+      </div>
+    </section>
+
+    <!-- หน้ายืนยันคีย์แบบเก่า v9.8 -->
+    <section id="gateView" class="card">
+      <div class="card-header">
+        <div class="status-wrap">
+          <span class="dot-blue"></span>
+          <div class="gate-title">ZxonivV1 KEY GATE //<br />MODEL v9.8 VERIFY</div>
+        </div>
+        <div class="status-badge" id="verifyBadge">รอตรวจ<br />สอบ</div>
+      </div>
+
+      <div class="field-caption">* ENTER ZUM KEY (รุ่น V9.8 • เซฟคีย์ล่าสุดอัตโนมัติ • ล็อก 1 คีย์ต่อ 1 ไอดีมือถือ) *</div>
+
+      <div class="key-row">
+        <input type="text" id="keyInput" placeholder="ZUM-XXXX-T7M-XXXX" autocomplete="off" />
+        <button type="button" class="btn-mini" id="copyBtn">COPY</button>
+      </div>
+
+      <div class="saved-bar">
+        <span id="savedKeyLabel">คีย์ล่าสุดที่เซฟไว้: ยังไม่มี</span>
+        <button type="button" class="btn-mini" id="useSavedBtn">ใส่คีย์ล่าสุด</button>
+      </div>
+
+      <div class="field-caption" id="iosCaption">ตั้งเลข iOS เอง (ถ้าเบราว์เซอร์ส่งเลขผิด): อัตโนมัติ</div>
+
+      <div class="btn-row-2">
+        <button type="button" class="btn-outline" id="setIosBtn">ตั้งเลข iOS</button>
+        <button type="button" class="btn-outline" id="androidBtn">Android</button>
+      </div>
+
+      <div class="notice-box">* ระบบเซฟคีย์ล่าสุดที่กรอกไว้ให้อัตโนมัติ (ใช้ได้คนเดียวต่อเครื่อง) *</div>
+
+      <button type="button" class="btn-verify" id="verifyBtn">* ยืนยันคีย์ / VERIFY KEY *</button>
+      <button type="button" class="btn-clear" id="clearTempBtn">ล้างช่องชั่วคราว (ยังจำคีย์ล่าสุดไว้)</button>
+
+      <div id="gateMsg" class="msg"></div>
+    </section>
+
+    <!-- หน้าแผงควบคุมหลัก v9.8 หลังยืนยันคีย์ -->
+    <section id="panelView" class="card hidden">
+      <div class="panel-top">
+        <div>
+          <div style="font-size:12px;font-weight:800;color:#86efac;">● ACTIVE v9.8 *</div>
+          <div id="activeKeyLabel" style="font-size:11px;color:var(--muted);"></div>
+          <div style="font-size:10.5px;color:#fbbf24;margin-top:2px;">* ผูกใช้งานเฉพาะคีย์และเครื่องนี้ *</div>
+        </div>
+        <div id="countdownText" class="timer-txt">12:00:00</div>
+      </div>
+
+      <div class="toggle-list">
+        <div class="toggle-item">
+          <div>
+            <div class="toggle-name">Aim Assist Stabilizer // Neck Lock</div>
+            <div class="toggle-desc">โค้ดคำนวณจุดล็อกระดับคอและปรับสมดุลการลากเป้า</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="mod-toggle" data-name="Aim Assist Stabilizer" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-item">
+          <div>
+            <div class="toggle-name">Recoil Control v9.8 // ESP Line &amp; Box</div>
+            <div class="toggle-desc">โค้ดจำลองเส้นชี้เป้าและกรอบ Target + ลดแรงดีด</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="mod-toggle" data-name="Recoil Control v9.8" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-item">
+          <div>
+            <div class="toggle-name">Drag Headshot Curve // Circle Ring</div>
+            <div class="toggle-desc">วงกลมรัศมีกลางจอ • อยู่ในรัศมีจะดูดจุดคอ (NECK) + รวมข้อ 2 ได้</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="mod-toggle" data-name="Drag Headshot Curve" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-item">
+          <div>
+            <div class="toggle-name">Touch Response Boost</div>
+            <div class="toggle-desc">เร่งการตอบสนองหน้าจอสัมผัส</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="mod-toggle" data-name="Touch Response Boost" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+            <div id="simStage" class="sim-stage hidden">
+        <div class="sim-stage-head">
+          <span id="simStageTitle">LIVE OVERLAY PREVIEW</span>
+          <span id="simStageMode" style="color:var(--cyan);">CIRCLE + ESP</span>
+        </div>
+        <canvas id="simCanvas" class="sim-canvas" width="380" height="190"></canvas>
+        <div class="sim-slider-row">
+          <span>ขนาดวงกลม</span>
+          <input type="range" id="circleRadiusSlider" min="25" max="92" value="79" step="1" />
+          <span id="circleRadiusLabel" class="sim-radius-val">79 px</span>
+        </div>
+      </div>
+
+            <div class="launch-dual-row">
+        <button type="button" class="btn-ff-left" id="launchFfNormalBtn">FREE FIRE</button>
+        <button type="button" class="btn-ff-right" id="launchFfMaxBtn">FREE FIRE MAX</button>
+      </div>
+      <button type="button" class="btn-clear" id="lockBtn">* ล็อกเซสชัน / กลับหน้าคีย์ *</button>
+      <div id="panelMsg" class="msg ok"></div>
+    </section>
+
+    <div class="footer-note">DEV BY THAO SAENG • MODEL v9.8</div>
+  </main>
+
+  <div id="uidModal" class="uid-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="uid-modal-box">
+      <div class="uid-modal-title" id="uidModalTitle">FREE FIRE UID</div>
+      <div class="uid-modal-sub" id="uidModalSub">กรอกหรือดู UID เกมที่เด้งขึ้นเมื่อกดเข้า (จำค่าไว้ในเครื่อง)</div>
+      <input type="text" id="uidModalInput" placeholder="กรอก UID เกม เช่น 1234567890" autocomplete="off" />
+      <div class="uid-modal-actions">
+        <button type="button" class="btn-mini" id="uidSaveCloseBtn">บันทึก &amp; ปิด</button>
+        <button type="button" class="btn-mini" id="uidCopyBtn">คัดลอก UID</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SAVED_KEY_STORAGE = "zxoniv_v98_saved_key";
+    const SESSION_STORAGE = "zxoniv_v98_session_v2";
+    const DEVICE_ID_STORAGE = "zxoniv_v98_device_id";
+    const IOS_OVERRIDE_STORAGE = "zxoniv_v98_ios_override";
+    const AVATAR_STORAGE = "zxoniv_v98_avatar_img";
+    const FALLBACK_SEC = 12 * 3600;
+
+    const keyInput = document.getElementById("keyInput");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const useSavedBtn = document.getElementById("useSavedBtn");
+    const savedKeyLabel = document.getElementById("savedKeyLabel");
+    const setIosBtn = document.getElementById("setIosBtn");
+    const androidBtn = document.getElementById("androidBtn");
+    const iosCaption = document.getElementById("iosCaption");
+    const clearTempBtn = document.getElementById("clearTempBtn");
+    const gateMsg = document.getElementById("gateMsg");
+    const gateView = document.getElementById("gateView");
+    const panelView = document.getElementById("panelView");
+    const activeKeyLabel = document.getElementById("activeKeyLabel");
+    const countdownText = document.getElementById("countdownText");
+    const lockBtn = document.getElementById("lockBtn");
+    const launchBtn = document.getElementById("launchBtn");
+    const panelMsg = document.getElementById("panelMsg");
+    const phoneChip = document.getElementById("phoneChip");
+    const mobileIdChip = document.getElementById("mobileIdChip");
+    const avatarInput = document.getElementById("avatarInput");
+    const avatarImg = document.getElementById("avatarImg");
+    const avatarBox = document.getElementById("avatarBox");
+
+    let timerId = null;
+
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem(DEVICE_ID_STORAGE);
+      if (!id) {
+        const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+        id = "ZVN-" + rand;
+        localStorage.setItem(DEVICE_ID_STORAGE, id);
+      }
+      return id;
+    }
+
+    function syncActiveOsButtons(selected) {
+      setIosBtn.classList.remove("active-blue");
+      androidBtn.classList.remove("active-blue");
+      if (selected === "IOS") {
+        setIosBtn.classList.add("active-blue");
+      } else if (selected === "ANDROID") {
+        androidBtn.classList.add("active-blue");
+      }
+    }
+
+    function detectPhoneInfo() {
+      const override = localStorage.getItem(IOS_OVERRIDE_STORAGE);
+      const ua = navigator.userAgent || "";
+      let platform = /iPhone|iPad|iPod/i.test(ua) ? "IPHONE / IOS" : (/Android/i.test(ua) ? "ANDROID" : "MOBILE WEB");
+      if (override) {
+        phoneChip.textContent = `PHONE: ${override}`;
+        iosCaption.textContent = `ตั้งเลข iOS เอง (ถ้าเบราว์เซอร์ส่งเลขผิด): ${override}`;
+        if (override === "ANDROID") {
+          syncActiveOsButtons("ANDROID");
+        } else {
+          syncActiveOsButtons("IOS");
+        }
+      } else {
+        phoneChip.textContent = `PHONE: ${platform}`;
+        iosCaption.textContent = "ตั้งเลข iOS เอง (ถ้าเบราว์เซอร์ส่งเลขผิด): อัตโนมัติ";
+        syncActiveOsButtons(null);
+      }
+      mobileIdChip.textContent = `* MOBILE ID: ${getOrCreateDeviceId()} *`;
+    }
+
+    function refreshSavedKeyUI() {
+      const saved = localStorage.getItem(SAVED_KEY_STORAGE);
+      if (saved) {
+        savedKeyLabel.textContent = `คีย์ล่าสุดที่เซฟไว้: ${saved}`;
+      } else {
+        savedKeyLabel.textContent = "คีย์ล่าสุดที่เซฟไว้: ยังไม่มี";
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const hh = Math.floor(s / 3600);
+      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      if (hh > 0) {
+        return `${String(hh).padStart(2, "0")}:${mm}:${ss}`;
+      }
+      return `${mm}:${ss}`;
+    }
+
+    const KEY_TIMERS_STORAGE = "zxoniv_v98_key_timers_v1";
+
+    function loadKeyTimers() {
+      try {
+        return JSON.parse(localStorage.getItem(KEY_TIMERS_STORAGE) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveKeyTimers(timers) {
+      try {
+        localStorage.setItem(KEY_TIMERS_STORAGE, JSON.stringify(timers));
+      } catch (_) {}
+    }
+
+    function validateKey(raw) {
+      const clean = (raw || "").trim().toUpperCase();
+      if (!clean) {
+        return { ok: false, error: "กรุณากรอกคีย์ ZUM ก่อนยืนยัน" };
+      }
+
+      const timers = loadKeyTimers();
+      if (timers[clean] && typeof timers[clean].expiresAt === "number") {
+        const remainSec = Math.ceil((timers[clean].expiresAt - Date.now()) / 1000);
+        if (remainSec <= 0) {
+          return { ok: false, expired: true, key: clean, error: "คีย์นี้หมดเวลาแล้ว ใช้ไม่ได้อีก" };
+        }
+        return { ok: true, key: clean, expiresAt: timers[clean].expiresAt, remainSec };
+      }
+
+      let reg = {};
+      try {
+        reg = JSON.parse(localStorage.getItem("zxoniv_v98_key_registry") || "{}");
+      } catch (_) {
+        reg = {};
+      }
+
+      if (reg[clean] && typeof reg[clean].durationSec === "number") {
+        const dur = Math.max(5, reg[clean].durationSec);
+        return { ok: true, key: clean, expiresAt: Date.now() + dur * 1000, remainSec: dur };
+      }
+
+      const match = /^ZUM-([A-Z0-9]{4})-([A-Z0-9]{4})-(\d{2})$/.exec(clean);
+      if (!match) {
+        return { ok: false, error: "รูปแบบคีย์ไม่ถูกต้อง กรุณาสร้างคีย์จากหน้า Generator" };
+      }
+
+      const body = match[1] + match[2];
+      const given = parseInt(match[3], 10);
+      let sum = 0;
+      for (let i = 0; i < body.length; i++) {
+        sum += body.charCodeAt(i) * (i + 3);
+      }
+      if (given !== sum % 100) {
+        return { ok: false, error: "คีย์ไม่ถูกต้องหรือไม่ใช่คีย์จากระบบ" };
+      }
+
+      return { ok: true, key: clean, expiresAt: Date.now() + FALLBACK_SEC * 1000, remainSec: FALLBACK_SEC };
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function markKeyExpired(keyStr) {
+      if (!keyStr) return;
+      const timers = loadKeyTimers();
+      const now = Date.now();
+      timers[keyStr] = {
+        expiresAt: timers[keyStr] && typeof timers[keyStr].expiresAt === "number"
+          ? Math.min(timers[keyStr].expiresAt, now)
+          : now,
+        expired: true
+      };
+      saveKeyTimers(timers);
+    }
+
+    function lockToGate(msgText = "") {
+      stopTimer();
+      localStorage.removeItem(SESSION_STORAGE);
+      document.querySelectorAll(".mod-toggle").forEach((t) => { t.checked = false; });
+      panelView.classList.add("hidden");
+      gateView.classList.remove("hidden");
+      gateMsg.className = "msg";
+      gateMsg.textContent = msgText;
+      refreshSavedKeyUI();
+    }
+
+    function enterPanel(keyStr, targetExpiresAt) {
+      const timers = loadKeyTimers();
+      const existing = timers[keyStr];
+      let expiresAt = targetExpiresAt;
+
+      if (existing && typeof existing.expiresAt === "number") {
+        expiresAt = existing.expiresAt;
+      } else {
+        timers[keyStr] = { expiresAt, expired: false };
+        saveKeyTimers(timers);
+      }
+
+      if (Math.ceil((expiresAt - Date.now()) / 1000) <= 0) {
+        markKeyExpired(keyStr);
+        lockToGate("คีย์นี้หมดเวลาแล้ว ใช้ไม่ได้อีก");
+        return;
+      }
+
+      localStorage.setItem(SAVED_KEY_STORAGE, keyStr);
+      localStorage.setItem(SESSION_STORAGE, JSON.stringify({ key: keyStr, expiresAt }));
+      refreshSavedKeyUI();
+
+      gateView.classList.add("hidden");
+      panelView.classList.remove("hidden");
+      const savedMap = loadFunctionStateMap();
+      document.querySelectorAll(".mod-toggle").forEach((t) => {
+        const n = t.getAttribute("data-name");
+        t.checked = Boolean(savedMap[n]);
+      });
+      syncAllRealFunctions();
+      activeKeyLabel.textContent = `* KEY: ${keyStr} • ID: ${getOrCreateDeviceId()} *`;
+      panelMsg.textContent = "";
+
+      function updateTick() {
+        const remain = Math.ceil((expiresAt - Date.now()) / 1000);
+        if (remain <= 0) {
+          markKeyExpired(keyStr);
+          countdownText.textContent = "00:00";
+          lockToGate("คีย์นี้หมดเวลาแล้ว ใช้ไม่ได้อีก");
+          return;
+        }
+        countdownText.textContent = formatTime(remain);
+      }
+
+      stopTimer();
+      updateTick();
+      timerId = setInterval(updateTick, 500);
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      const val = keyInput.value.trim() || localStorage.getItem(SAVED_KEY_STORAGE) || "";
+      if (!val) {
+        gateMsg.className = "msg";
+        gateMsg.textContent = "ยังไม่มีคีย์ให้คัดลอก";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(val);
+        gateMsg.className = "msg ok";
+        gateMsg.textContent = "คัดลอกคีย์แล้ว";
+      } catch (_) {
+        gateMsg.className = "msg ok";
+        gateMsg.textContent = `คีย์: ${val}`;
+      }
+    });
+
+    useSavedBtn.addEventListener("click", () => {
+      const saved = localStorage.getItem(SAVED_KEY_STORAGE);
+      if (!saved) {
+        gateMsg.className = "msg";
+        gateMsg.textContent = "ยังไม่มีคีย์ล่าสุดที่เซฟไว้";
+        return;
+      }
+      keyInput.value = saved;
+      gateMsg.className = "msg ok";
+      gateMsg.textContent = "ใส่คีย์ล่าสุดลงในช่องแล้ว";
+    });
+
+    setIosBtn.addEventListener("click", () => {
+      syncActiveOsButtons("IOS");
+      const custom = prompt("กรอกเลข iOS ที่ต้องการ (เช่น iOS 18 หรือ iOS 26):");
+      if (custom && custom.trim()) {
+        localStorage.setItem(IOS_OVERRIDE_STORAGE, custom.trim().toUpperCase());
+        detectPhoneInfo();
+        gateMsg.className = "msg ok";
+        gateMsg.textContent = `ตั้งค่าเป็น ${custom.trim().toUpperCase()} แล้ว`;
+      } else {
+        localStorage.setItem(IOS_OVERRIDE_STORAGE, "IOS");
+        phoneChip.textContent = "PHONE: IOS";
+        iosCaption.textContent = "ตั้งเลข iOS เอง (ถ้าเบราว์เซอร์ส่งเลขผิด): IOS";
+        gateMsg.className = "msg ok";
+        gateMsg.textContent = "ตั้งค่าเป็น iOS แล้ว";
+      }
+    });
+
+    androidBtn.addEventListener("click", () => {
+      syncActiveOsButtons("ANDROID");
+      localStorage.setItem(IOS_OVERRIDE_STORAGE, "ANDROID");
+      detectPhoneInfo();
+      gateMsg.className = "msg ok";
+      gateMsg.textContent = "ตั้งค่าเป็น Android แล้ว";
+    });
+
+    clearTempBtn.addEventListener("click", () => {
+      keyInput.value = "";
+      gateMsg.className = "msg ok";
+      gateMsg.textContent = "ล้างช่องชั่วคราวแล้ว (ยังจำคีย์ล่าสุดไว้)";
+    });
+
+    verifyBtn.addEventListener("click", () => {
+      const check = validateKey(keyInput.value);
+      if (!check.ok) {
+        gateMsg.className = "msg";
+        gateMsg.textContent = check.error;
+        return;
+      }
+      enterPanel(check.key, check.expiresAt);
+    });
+
+    lockBtn.addEventListener("click", () => {
+      lockToGate("ล็อกเซสชันเรียบร้อยแล้ว");
+    });
+
+    const launchFfNormalBtn = document.getElementById("launchFfNormalBtn");
+    const launchFfMaxBtn = document.getElementById("launchFfMaxBtn");
+    const FF_SIDE_STORAGE = "zxoniv_v98_ff_side_choice";
+
+    function applyFfSideBlueState(side) {
+      if (!launchFfNormalBtn || !launchFfMaxBtn) return;
+      launchFfNormalBtn.classList.remove("btn-ff-selected", "btn-ff-unselected");
+      launchFfMaxBtn.classList.remove("btn-ff-selected", "btn-ff-unselected");
+
+      if (side === "RIGHT") {
+        launchFfMaxBtn.classList.add("btn-ff-selected");
+        launchFfNormalBtn.classList.add("btn-ff-unselected");
+      } else {
+        launchFfNormalBtn.classList.add("btn-ff-selected");
+        launchFfMaxBtn.classList.add("btn-ff-unselected");
+      }
+      try {
+        localStorage.setItem(FF_SIDE_STORAGE, side);
+      } catch (_) {}
+    }
+
+    const uidModal = document.getElementById("uidModal");
+    const uidModalTitle = document.getElementById("uidModalTitle");
+    const uidModalSub = document.getElementById("uidModalSub");
+    const uidModalInput = document.getElementById("uidModalInput");
+    const uidSaveCloseBtn = document.getElementById("uidSaveCloseBtn");
+    const uidCopyBtn = document.getElementById("uidCopyBtn");
+    const FF_UID_STORAGE = "zxoniv_v98_ff_uid_value";
+
+    function openUidPopup(gameLabel) {
+      if (!uidModal) return;
+      const savedUid = localStorage.getItem(FF_UID_STORAGE) || "";
+      if (uidModalInput) uidModalInput.value = savedUid;
+      if (uidModalTitle) uidModalTitle.textContent = `UID เกม • ${gameLabel}`;
+      if (uidModalSub) {
+        uidModalSub.textContent = savedUid
+          ? `UID ล่าสุด: ${savedUid} (แก้ไขหรือคัดลอกได้)`
+          : "ยังไม่ได้บันทึก UID — กรอก UID เกมของคุณแล้วกดบันทึก";
+      }
+      uidModal.classList.remove("hidden");
+    }
+
+    if (uidSaveCloseBtn) {
+      uidSaveCloseBtn.addEventListener("click", () => {
+        const val = (uidModalInput && uidModalInput.value ? uidModalInput.value : "").trim();
+        try {
+          if (val) {
+            localStorage.setItem(FF_UID_STORAGE, val);
+          } else {
+            localStorage.removeItem(FF_UID_STORAGE);
+          }
+        } catch (_) {}
+        if (uidModal) uidModal.classList.add("hidden");
+        panelMsg.textContent = val ? `บันทึก UID เกมเรียบร้อย: ${val}` : "ปิดหน้าต่าง UID แล้ว";
+      });
+    }
+
+    if (uidCopyBtn) {
+      uidCopyBtn.addEventListener("click", async () => {
+        const val = (uidModalInput && uidModalInput.value ? uidModalInput.value : "").trim();
+        if (!val) {
+          panelMsg.textContent = "ยังไม่มี UID ให้คัดลอก";
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(val);
+          panelMsg.textContent = `คัดลอก UID แล้ว: ${val}`;
+        } catch (_) {
+          panelMsg.textContent = `UID: ${val}`;
+        }
+      });
+    }
+
+    function triggerGameLaunch(side, gameLabel, schemeList) {
+      applyFfSideBlueState(side);
+      const { osMode, activeProfiles } = syncAllRealFunctions();
+      const names = Object.keys(activeProfiles);
+      const activeText = names.length === 0 ? "ไม่ได้เปิดสวิตช์เสริม" : names.join(", ");
+      panelMsg.textContent = `เลือกฝั่ง${side === "LEFT" ? "ซ้าย" : "ขวา"} (สีฟ้า) • ${gameLabel} (${osMode}) • โปรไฟล์: ${activeText}`;
+      openUidPopup(gameLabel);
+      try {
+        for (const scheme of schemeList) {
+          window.location.href = scheme;
+          break;
+        }
+      } catch (_) {}
+    }
+
+    if (launchFfNormalBtn) {
+      launchFfNormalBtn.addEventListener("click", () => {
+        triggerGameLaunch("LEFT", "FREE FIRE (ธรรมดา)", ["freefireth://", "freefire://"]);
+      });
+    }
+
+    if (launchFfMaxBtn) {
+      launchFfMaxBtn.addEventListener("click", () => {
+        triggerGameLaunch("RIGHT", "FREE FIRE MAX", ["freefiremax://", "freefireth://"]);
+      });
+    }
+
+    applyFfSideBlueState(localStorage.getItem(FF_SIDE_STORAGE) === "RIGHT" ? "RIGHT" : "LEFT");
+
+
+
+    const simStage = document.getElementById("simStage");
+    const simCanvas = document.getElementById("simCanvas");
+    const simStageTitle = document.getElementById("simStageTitle");
+    const simStageMode = document.getElementById("simStageMode");
+    const circleRadiusSlider = document.getElementById("circleRadiusSlider");
+    const circleRadiusLabel = document.getElementById("circleRadiusLabel");
+    const CIRCLE_RADIUS_STORAGE = "zxoniv_v98_circle_radius_px";
+    let simAnimId = null;
+
+    function getConfiguredRadiusPx() {
+      const saved = parseInt(localStorage.getItem(CIRCLE_RADIUS_STORAGE) || "", 10);
+      if (Number.isFinite(saved)) return Math.max(25, Math.min(92, saved));
+      return circleRadiusSlider ? parseInt(circleRadiusSlider.value, 10) || 79 : 79;
+    }
+
+    function syncRadiusSliderUI() {
+      const r = getConfiguredRadiusPx();
+      if (circleRadiusSlider) circleRadiusSlider.value = String(r);
+      if (circleRadiusLabel) circleRadiusLabel.textContent = `${r} px`;
+      return r;
+    }
+
+    function stopSimCanvas() {
+      if (simAnimId) {
+        cancelAnimationFrame(simAnimId);
+        simAnimId = null;
+      }
+    }
+
+    function renderCombinedOverlayStage(hasCircle, hasEsp) {
+      stopSimCanvas();
+      if (!hasCircle && !hasEsp) {
+        simStage.classList.add("hidden");
+        return;
+      }
+
+      simStage.classList.remove("hidden");
+      const ctx = simCanvas.getContext("2d");
+      const w = simCanvas.width;
+      const h = simCanvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const radius = syncRadiusSliderUI();
+
+      if (hasCircle && hasEsp) {
+        simStageTitle.textContent = "รวมฟังก์ชัน 3 (วงกลม) + ฟังก์ชัน 2 (เส้น/กรอบ)";
+        simStageMode.textContent = "CIRCLE + LINE/BOX";
+      } else if (hasCircle) {
+        simStageTitle.textContent = "ฟังก์ชัน 3 • วงกลมเล็งกลางจอ";
+        simStageMode.textContent = "CIRCLE RING";
+      } else {
+        simStageTitle.textContent = "ฟังก์ชัน 2 • เส้นชี้เป้าและกรอบ Target";
+        simStageMode.textContent = "ESP LINE/BOX";
+      }
+
+      const targets = [
+        { dx: -0.58, dy: 0.35, label: "TARGET" },
+        { dx: -0.05, dy: 0.62, label: "TARGET" },
+        { dx: 0.46, dy: 0.58, label: "TARGET" },
+        { dx: 0.82, dy: 0.66, label: "TARGET" }
+      ];
+
+      function drawFrame(now) {
+        ctx.clearRect(0, 0, w, h);
+
+        // เส้นกากบาทกลาง
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cx - 14, cy);
+        ctx.lineTo(cx + 14, cy);
+        ctx.moveTo(cx, cy - 14);
+        ctx.lineTo(cx, cy + 14);
+        ctx.stroke();
+
+        // คำนวณเป้าจำลองและตรวจสอบว่าอยู่ภายในรัศมีวงกลม (distance <= radius) หรือไม่
+        let lockedNeckPoint = null;
+        const computedTargets = targets.map((t, idx) => {
+          const driftX = Math.cos(now / 650 + idx * 1.4) * (radius * 0.22);
+          const driftY = Math.sin(now / 520 + idx * 1.1) * (radius * 0.16);
+          const tx = cx + t.dx * radius * 0.72 + driftX;
+          const ty = cy + t.dy * radius * 0.62 + driftY;
+          const distFromCenter = Math.hypot(tx - cx, ty - cy);
+          const insideCircle = distFromCenter <= radius;
+          const neckY = ty - 6; // ตำแหน่งจุดคอ (NECK) เหนือกลางตัวเป้า
+          if (insideCircle && !lockedNeckPoint) {
+            lockedNeckPoint = { x: tx, y: neckY, dist: Math.round(distFromCenter) };
+          }
+          return { tx, ty, neckY, insideCircle, label: t.label, idx };
+        });
+
+        // ฟังก์ชัน 2: เส้นชี้เป้าและกรอบ Target
+        if (hasEsp) {
+          computedTargets.forEach((item) => {
+            const boxW = 22;
+            const boxH = 34;
+            const lineOriginX = 8;
+            const lineOriginY = h - 8;
+
+            ctx.strokeStyle = item.insideCircle ? "#38bdf8" : (item.idx % 2 === 0 ? "#ef4444" : "#22c55e");
+            ctx.lineWidth = item.insideCircle ? 1.8 : 1.3;
+            ctx.beginPath();
+            ctx.moveTo(lineOriginX, lineOriginY);
+            ctx.lineTo(item.tx, item.ty - boxH / 2);
+            ctx.stroke();
+
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath();
+            ctx.arc(lineOriginX, lineOriginY, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = item.insideCircle ? "#38bdf8" : "#22c55e";
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(item.tx - boxW / 2, item.ty - boxH / 2, boxW, boxH);
+
+            // จุดคอ (NECK) บนตัวเป้า
+            ctx.fillStyle = item.insideCircle ? "#facc15" : "#ef4444";
+            ctx.beginPath();
+            ctx.arc(item.tx, item.neckY, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = item.insideCircle ? "#7dd3fc" : "#86efac";
+            ctx.font = "bold 9px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(item.insideCircle ? "NECK LOCK" : item.label, item.tx, item.ty + boxH / 2 + 11);
+          });
+        }
+
+        // ฟังก์ชัน 3: วงกลมฟ้าล้อมกลางหน้าจอ + โหมดดูดคอเมื่อเป้าหมายอยู่ในรัศมีวงกลม
+        if (hasCircle) {
+          const pullActive = Boolean(lockedNeckPoint);
+          ctx.strokeStyle = pullActive ? "#22d3ee" : "#38bdf8";
+          ctx.lineWidth = pullActive ? 2.8 : 2.2;
+          ctx.shadowColor = pullActive ? "rgba(34, 211, 238, 0.85)" : "rgba(56, 189, 248, 0.65)";
+          ctx.shadowBlur = pullActive ? 14 : 9;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          if (pullActive) {
+            // เส้นดึงเล็งจากจุดศูนย์กลางวงกลมไปยังจุดคอ (NECK) ที่อยู่ในรัศมี
+            ctx.strokeStyle = "#facc15";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(lockedNeckPoint.x, lockedNeckPoint.y);
+            ctx.stroke();
+
+            ctx.fillStyle = "#facc15";
+            ctx.beginPath();
+            ctx.arc(lockedNeckPoint.x, lockedNeckPoint.y, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+          ctx.fillRect(cx - 58, cy - radius - 20, 116, 16);
+          ctx.fillStyle = pullActive ? "#fde047" : "#e2e8f0";
+          ctx.font = "bold 9px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(
+            pullActive ? "IN CIRCLE • NECK PULL" : "CIRCLE RADIUS • SCANNING",
+            cx,
+            cy - radius - 9
+          );
+        }
+
+        window.__ZXONIV_CIRCLE_NECK_PULL__ = {
+          circleEnabled: hasCircle,
+          espEnabled: hasEsp,
+          radiusPx: Math.round(radius),
+          inRadiusNeckLock: lockedNeckPoint
+        };
+
+        simAnimId = requestAnimationFrame(drawFrame);
+      }
+
+      simAnimId = requestAnimationFrame(drawFrame);
+    }
+
+
+    if (circleRadiusSlider) {
+      syncRadiusSliderUI();
+      circleRadiusSlider.addEventListener("input", () => {
+        const r = Math.max(25, Math.min(92, parseInt(circleRadiusSlider.value, 10) || 79));
+        try {
+          localStorage.setItem(CIRCLE_RADIUS_STORAGE, String(r));
+        } catch (_) {}
+        if (circleRadiusLabel) circleRadiusLabel.textContent = `${r} px`;
+        const map = loadFunctionStateMap();
+        renderCombinedOverlayStage(Boolean(map["Drag Headshot Curve"]), Boolean(map["Recoil Control v9.8"]));
+      });
+    }
+
+    const FUNCTION_STATE_STORAGE = "zxoniv_v98_active_functions_v1";
+    let touchBoostCleanup = null;
+    let dragCurveCleanup = null;
+    let lastDragInfo = null;
+
+    function getOsMode() {
+      const ov = (localStorage.getItem(IOS_OVERRIDE_STORAGE) || "").toUpperCase();
+      if (ov === "ANDROID") return "ANDROID";
+      if (ov) return "IOS";
+      const ua = navigator.userAgent || "";
+      return /Android/i.test(ua) ? "ANDROID" : "IOS";
+    }
+
+    function computeFunctionConfig(name, osMode) {
+      const isAndroid = osMode === "ANDROID";
+      if (name === "Aim Assist Stabilizer") {
+        const neckLockCode = {
+          targetBone: "NECK",
+          neckZoneRatio: isAndroid ? 0.78 : 0.82,
+          neckLockOffsetPx: isAndroid ? 14 : 18,
+          snapPullStrength: isAndroid ? 0.84 : 0.88
+        };
+        window.__ZXONIV_NECK_LOCK_CODE__ = neckLockCode;
+        return {
+          mode: "aim_stabilizer_neck_lock",
+          os: osMode,
+          aimGain: isAndroid ? 1.14 : 1.18,
+          microDeadzonePx: isAndroid ? 2.5 : 2.0,
+          smoothing: 0.22,
+          neckLock: neckLockCode
+        };
+      }
+      if (name === "Recoil Control v9.8") {
+        const espOverlayCode = {
+          overlayMode: "LINE_AND_BOX_SIM",
+          lineColor: "#ef4444",
+          targetLineColor: "#22c55e",
+          boxColor: "#22c55e",
+          showTargetLabel: true,
+          maxTargets: 4
+        };
+        window.__ZXONIV_ESP_OVERLAY_CODE__ = espOverlayCode;
+        return {
+          mode: "recoil_control_esp_sim",
+          os: osMode,
+          verticalComp: isAndroid ? 0.68 : 0.72,
+          horizontalComp: isAndroid ? 0.42 : 0.46,
+          stepPx: 3,
+          espOverlay: espOverlayCode
+        };
+      }
+      if (name === "Drag Headshot Curve") {
+        return {
+          mode: "drag_headshot_curve",
+          os: osMode,
+          curveExponent: isAndroid ? 1.28 : 1.35,
+          flickVelocityThreshold: 1.45,
+          liftAngleDeg: 76
+        };
+      }
+      if (name === "Touch Response Boost") {
+        return {
+          mode: "touch_response_boost",
+          os: osMode,
+          sampleRateMode: "high_frequency_pointer",
+          inputDelayTargetMs: 0,
+          touchAction: "manipulation"
+        };
+      }
+      return { mode: name, os: osMode };
+    }
+
+    function applyTouchResponseBoost(enabled) {
+      if (touchBoostCleanup) {
+        touchBoostCleanup();
+        touchBoostCleanup = null;
+      }
+      if (!enabled) {
+        document.documentElement.style.touchAction = "";
+        document.body.style.touchAction = "";
+        return;
+      }
+      document.documentElement.style.touchAction = "manipulation";
+      document.body.style.touchAction = "manipulation";
+
+      let pulseCount = 0;
+      const onFastTouch = (ev) => {
+        pulseCount += 1;
+        if (ev.touches && ev.touches.length > 0) {
+          const t = ev.touches[0];
+          window.__ZXONIV_LAST_TOUCH__ = {
+            x: Math.round(t.clientX),
+            y: Math.round(t.clientY),
+            ts: performance.now(),
+            pulses: pulseCount
+          };
+        }
+      };
+
+      document.addEventListener("touchstart", onFastTouch, { passive: true });
+      document.addEventListener("touchmove", onFastTouch, { passive: true });
+
+      touchBoostCleanup = () => {
+        document.removeEventListener("touchstart", onFastTouch);
+        document.removeEventListener("touchmove", onFastTouch);
+        document.documentElement.style.touchAction = "";
+        document.body.style.touchAction = "";
+      };
+    }
+
+    function applyDragHeadshotCurve(enabled) {
+      if (dragCurveCleanup) {
+        dragCurveCleanup();
+        dragCurveCleanup = null;
+      }
+      if (!enabled) return;
+
+      let startY = null;
+      let startTime = 0;
+      const osMode = getOsMode();
+      const cfg = computeFunctionConfig("Drag Headshot Curve", osMode);
+
+      const onDown = (ev) => {
+        const y = ev.touches && ev.touches[0] ? ev.touches[0].clientY : ev.clientY;
+        if (typeof y === "number") {
+          startY = y;
+          startTime = performance.now();
+        }
+      };
+
+      const onUp = (ev) => {
+        if (startY === null) return;
+        const endY = ev.changedTouches && ev.changedTouches[0] ? ev.changedTouches[0].clientY : ev.clientY;
+        const dtMs = Math.max(1, performance.now() - startTime);
+        if (typeof endY === "number") {
+          const deltaUp = Math.max(0, startY - endY);
+          const curvedLift = Number((Math.pow(deltaUp, cfg.curveExponent / 1.3) * 1.15).toFixed(1));
+          const velocity = Number((deltaUp / dtMs).toFixed(2));
+          lastDragInfo = { deltaUp: Math.round(deltaUp), curvedLift, velocity, osMode };
+          window.__ZXONIV_DRAG_CURVE__ = lastDragInfo;
+        }
+        startY = null;
+      };
+
+      document.addEventListener("pointerdown", onDown, { passive: true });
+      document.addEventListener("pointerup", onUp, { passive: true });
+
+      dragCurveCleanup = () => {
+        document.removeEventListener("pointerdown", onDown);
+        document.removeEventListener("pointerup", onUp);
+      };
+    }
+
+    function saveFunctionStateMap(stateMap) {
+      try {
+        localStorage.setItem(FUNCTION_STATE_STORAGE, JSON.stringify(stateMap));
+      } catch (_) {}
+    }
+
+    function loadFunctionStateMap() {
+      try {
+        return JSON.parse(localStorage.getItem(FUNCTION_STATE_STORAGE) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function syncAllRealFunctions() {
+      const osMode = getOsMode();
+      const map = loadFunctionStateMap();
+      const activeProfiles = {};
+
+      document.querySelectorAll(".mod-toggle").forEach((el) => {
+        const name = el.getAttribute("data-name");
+        const isOn = Boolean(el.checked);
+        map[name] = isOn;
+        if (isOn) {
+          activeProfiles[name] = computeFunctionConfig(name, osMode);
+        }
+      });
+
+      saveFunctionStateMap(map);
+      window.__ZXONIV_ACTIVE_PROFILES__ = activeProfiles;
+
+      const hasCircle = Boolean(map["Drag Headshot Curve"]);
+      const hasEsp = Boolean(map["Recoil Control v9.8"]);
+      applyTouchResponseBoost(Boolean(map["Touch Response Boost"]));
+      applyDragHeadshotCurve(hasCircle);
+      renderCombinedOverlayStage(hasCircle, hasEsp);
+      window.__ZXONIV_COMBINED_CIRCLE_ESP__ = {
+        circleEnabled: hasCircle,
+        espEnabled: hasEsp,
+        combined: hasCircle && hasEsp
+      };
+      return { osMode, map, activeProfiles };
+    }
+
+    document.querySelectorAll(".mod-toggle").forEach((el) => {
+      el.addEventListener("change", () => {
+        const name = el.getAttribute("data-name");
+        const { osMode, activeProfiles } = syncAllRealFunctions();
+        const cfg = activeProfiles[name];
+        if (el.checked && cfg) {
+          if (name === "Aim Assist Stabilizer") {
+            const nl = cfg.neckLock || { targetBone: "NECK", neckLockOffsetPx: 18, neckZoneRatio: 0.82 };
+            panelMsg.textContent = `เปิด Neck Lock (${osMode}) • Bone: ${nl.targetBone} • Offset +${nl.neckLockOffsetPx}px • Zone ${nl.neckZoneRatio}`;
+          } else if (name === "Recoil Control v9.8") {
+            const esp = cfg.espOverlay || { overlayMode: "LINE_AND_BOX_SIM", maxTargets: 4 };
+            panelMsg.textContent = `เปิด ${name} (${osMode}) • ${esp.overlayMode} (${esp.maxTargets} Target) • ลดดีด ${Math.round(cfg.verticalComp * 100)}%`;
+          } else if (name === "Drag Headshot Curve") {
+            panelMsg.textContent = `เปิด ${name} (${osMode}) • Curve ${cfg.curveExponent} • จับระยะลากขึ้นหัวทำงานแล้ว`;
+          } else if (name === "Touch Response Boost") {
+            panelMsg.textContent = `เปิด ${name} (${osMode}) • โหมดสัมผัสความถี่สูง (0ms target) ทำงานแล้ว`;
+          } else {
+            panelMsg.textContent = `${name}: เปิดใช้งาน`;
+          }
+        } else {
+          panelMsg.textContent = `${name}: ปิดใช้งานแล้ว`;
+        }
+      });
+    });
+
+    avatarInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(AVATAR_STORAGE, reader.result);
+        avatarImg.src = reader.result;
+        avatarBox.classList.add("has-photo");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    (function init() {
+      detectPhoneInfo();
+      refreshSavedKeyUI();
+
+      const savedAvatar = localStorage.getItem(AVATAR_STORAGE);
+      if (savedAvatar) {
+        avatarImg.src = savedAvatar;
+        avatarBox.classList.add("has-photo");
+      }
+
+      const lastSavedKey = localStorage.getItem(SAVED_KEY_STORAGE);
+      if (lastSavedKey && !keyInput.value) {
+        keyInput.value = lastSavedKey;
+      }
+
+      try {
+        const rawSess = localStorage.getItem(SESSION_STORAGE);
+        if (rawSess) {
+          const parsed = JSON.parse(rawSess);
+          const timers = loadKeyTimers();
+          const exp = (timers[parsed.key] && typeof timers[parsed.key].expiresAt === "number")
+            ? timers[parsed.key].expiresAt
+            : parsed.expiresAt;
+          const remain = Math.ceil((exp - Date.now()) / 1000);
+          if (parsed.key && remain > 0) {
+            enterPanel(parsed.key, exp);
+          } else {
+            markKeyExpired(parsed.key);
+            lockToGate("คีย์นี้หมดเวลาแล้ว ใช้ไม่ได้อีก");
+          }
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
